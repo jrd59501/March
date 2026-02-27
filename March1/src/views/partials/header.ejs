@@ -1,0 +1,18 @@
+<!-- Shared top navigation used on all pages -->
+<header class="site-header">
+  <div class="brand">What to do in March?</div>
+
+  <div class="header-actions">
+    <!-- Main page links (generated from navLinks array) -->
+    <nav class="nav-links" aria-label="Main Navigation">
+      <% navLinks.forEach((link) => { %>
+        <a href="<%= link.href %>" class="nav-link <%= activePath === link.href ? 'is-active' : '' %>">
+          <%= link.label %>
+        </a>
+      <% }) %>
+    </nav>
+
+    <!-- Theme toggle button controlled by theme.js -->
+    <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">Spring Theme</button>
+  </div>
+</header>

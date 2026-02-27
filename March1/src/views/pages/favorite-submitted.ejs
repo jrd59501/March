@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <div class="page-shell">
+    <%- include('../partials/header') %>
+
+    <main class="content">
+      <!-- Confirmation page shown after successful form submission -->
+      <section class="form-card">
+        <p class="eyebrow">Submission Complete</p>
+        <h1><%= heading %></h1>
+
+        <!-- Show saved value if one exists -->
+        <% if (latestFavorite) { %>
+          <p class="form-message is-success">Saved: <strong><%= latestFavorite.text %></strong></p>
+          <p class="subtitle">Submitted on <%= latestFavorite.submittedAt %></p>
+        <% } else { %>
+          <p class="form-message is-error">No submission was found yet. Please submit from the home page.</p>
+        <% } %>
+
+        <p>
+          <a href="/" class="btn">Back To Home</a>
+        </p>
+      </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+  </div>
+</body>
+</html>

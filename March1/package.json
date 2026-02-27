@@ -1,0 +1,15 @@
+{
+  "name": "march1-ssr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express server-side rendering setup",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

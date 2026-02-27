@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <style>
+    /* Internal-style example for rubric: highlights Ides of March note */
+    .ides-note {
+      background: #f7f1d8;
+      border-left: 4px solid #b79a42;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+    }
+  </style>
+
+  <div class="page-shell">
+    <%- include('../partials/header') %>
+
+    <main class="content">
+      <!-- Top section: main intro and personal plan summary -->
+      <div class="intro-grid">
+        <section class="hero-card">
+          <p class="eyebrow">March Focus</p>
+          <h1><%= heading %></h1>
+          <p class="subtitle march-lead"><%= subtitle %></p>
+          <p class="march-text-block">
+            We like March because it feels like the real start of spring: snow starts melting,
+            grass comes back, and getting outside feels good again.
+          </p>
+          <p class="march-text-block">
+            It is one of those months where you can actually feel the season change week by week,
+            and that makes it easy to stay positive.
+          </p>
+          <p class="march-text-block ides-note">
+            We also remember the Ides of March with one rule:
+            <span style="font-style: italic;">if your friend says, "Hey Caesar, come here a second," maybe keep a little distance.</span>
+          </p>
+          <p>
+            <a href="/march" class="btn">Open March Calendar</a>
+          </p>
+        </section>
+
+        <section class="list-card">
+          <h2>About My March Plans</h2>
+          <p class="march-text-block">
+            In March I try to get outside more as soon as the snow starts melting. I usually plan a few
+            hikes, start cleaning up around the house, and make time for family events.
+          </p>
+          <p class="march-text-block">
+            I also use March to reset routines and get ready for spring.
+          </p>
+          <p class="march-text-block">
+            And of course, I enjoy a green drink and a couple of Irish coffees on St. Patrick's Day.
+          </p>
+        </section>
+      </div>
+
+      <!-- Middle section: history text + slideshow side by side -->
+      <div class="history-media-grid">
+        <section class="list-card float-demo">
+          <h2>How March Got Its Name</h2>
+          <aside class="float-note">
+            <h3>Name Origin</h3>
+            <p>March is named after Mars, the Roman god of war.</p>
+          </aside>
+          <p class="march-text-block">
+            In the ancient Roman calendar, March was originally the first month of the year, so it was linked
+            with movement, action, and new beginnings.
+          </p>
+          <p class="march-text-block">
+            Today it still feels like a beginning in a seasonal way: spring starts, snow fades, and color returns.
+          </p>
+        </section>
+
+        <section class="list-card slideshow-card">
+          <h2>March Photo Highlights</h2>
+          <div class="slideshow" id="marchSlideshow" aria-label="March photo slideshow">
+            <figure class="slide is-active" data-slide>
+              <img src="/images/spring-flowers.png" alt="Early spring flowers blooming in March" class="content-image content-image-full" />
+              <figcaption>Spring flowers are one of the first signs that March has arrived.</figcaption>
+            </figure>
+            <figure class="slide" data-slide>
+              <img src="/images/spring-dirt.png" alt="Ground thawing as snow melts in early spring" class="content-image content-image-full" />
+              <figcaption>Melting snow and muddy ground mean winter is backing off.</figcaption>
+            </figure>
+            <figure class="slide" data-slide>
+              <img src="/images/green-beer.png" alt="Green drink used for St. Patrick's Day celebration" class="content-image content-image-full" />
+              <figcaption>St. Patrick's Day is one of March's best known celebrations.</figcaption>
+            </figure>
+            <figure class="slide" data-slide>
+              <img src="/images/flowers-bloom.png" alt="Flowers blooming as spring begins" class="content-image content-image-full" />
+              <figcaption>By late March, more color starts showing up everywhere.</figcaption>
+            </figure>
+
+            <div class="slideshow-controls">
+              <button type="button" class="sort-btn" data-slide-action="prev">Previous</button>
+              <button type="button" class="sort-btn" data-slide-action="next">Next</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Form area: submit + moderation + recent approved submissions -->
+    <section class="form-card">
+      <h2>Tell us your favorite thing to do in March</h2>
+      <form action="/favorite-march-activity" method="post" class="march-form">
+        <label for="favoriteMarchThing">Favorite March activity</label>
+        <input
+          id="favoriteMarchThing"
+          name="favoriteMarchThing"
+          type="text"
+          maxlength="120"
+          placeholder="Example: Weekend hikes when spring starts"
+          value="<%= formValue %>"
+          required
+        />
+        <button type="submit" class="btn">Submit</button>
+      </form>
+
+      <% if (formError) { %>
+        <p class="form-message is-error"><%= formError %></p>
+      <% } %>
+
+      <% if (favorites.length) { %>
+        <h3>Recent submissions</h3>
+        <ul class="data-list submissions">
+          <% favorites.forEach((entry) => { %>
+            <li>
+              <strong><%= entry.text %></strong>
+              <span><%= entry.submittedAt %></span>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </section>
+
+    <%- include('../partials/footer') %>
+  </div>
+</body>
+</html>

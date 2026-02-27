@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <div class="page-shell">
+    <%- include('../partials/header') %>
+
+    <main class="content">
+      <!-- Page intro and March countdown -->
+      <section class="hero-card compact">
+        <p class="eyebrow">Holiday Calendar</p>
+        <h1><%= heading %></h1>
+        <p class="subtitle"><%= introText %></p>
+        <p class="countdown-callout">
+          Countdown to March 1: <strong id="marchStartCountdown">--</strong>
+        </p>
+      </section>
+
+      <!-- Sortable holiday table with countdown for each holiday -->
+      <section class="list-card">
+        <h2>March Holiday Table</h2>
+        <div class="table-header">
+          <div class="sort-controls" aria-label="Sort Holidays">
+            <button type="button" class="sort-btn" data-sort="date-asc">Date ↑</button>
+            <button type="button" class="sort-btn" data-sort="date-desc">Date ↓</button>
+            <button type="button" class="sort-btn" data-sort="name-asc">Name A-Z</button>
+            <button type="button" class="sort-btn" data-sort="name-desc">Name Z-A</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="holiday-table" id="holidayTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Countdown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% calendar.holidayRows.forEach((holiday) => { %>
+                <tr data-day="<%= holiday.day %>" data-name="<%= holiday.name.toLowerCase() %>">
+                  <td>March <%= holiday.day %></td>
+                  <td><strong><%= holiday.name %></strong></td>
+                  <td><%= holiday.description %></td>
+                  <td>
+                    <span class="countdown-pill" data-holiday-day="<%= holiday.day %>">--</span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+  </div>
+
+  <!-- Page-specific script for countdown + sorting -->
+  <script src="/js/holiday-countdown.js" defer></script>
+</body>
+</html>

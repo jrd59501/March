@@ -1,0 +1,14 @@
+{
+  "name": "march1-root-runner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root runner for March1 Express SSR MVC app",
+  "scripts": {
+    "start": "node ./March1/src/server.js",
+    "dev": "node --watch ./March1/src/server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

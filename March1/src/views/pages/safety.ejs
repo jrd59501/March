@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <div class="page-shell">
+    <%- include('../partials/header') %>
+
+    <main class="content">
+      <!-- Safety page intro -->
+      <section class="hero-card compact safety-hero">
+        <p class="eyebrow">Stay Ready</p>
+        <h1><%= heading %></h1>
+        <p class="march-text-block">
+          March can be busy with celebrations, weather changes, and schedule shifts.
+          These reminders help you enjoy the month while staying safe and prepared.
+        </p>
+      </section>
+
+      <!-- Quick checks + detailed tips -->
+      <section class="safety-layout">
+        <div class="safety-quick">
+          <h2>Quick Safety Checks</h2>
+          <article class="safety-item">
+            <h3>Plan Your Ride</h3>
+            <p>For events or nights out, decide transportation before you go.</p>
+          </article>
+          <article class="safety-item">
+            <h3>Check The Clock</h3>
+            <p>Daylight saving time can throw your routine off. Update devices early.</p>
+          </article>
+          <article class="safety-item">
+            <h3>Look Out For Friends</h3>
+            <p>Use check-ins and keep communication open when you are out together.</p>
+          </article>
+        </div>
+
+        <div class="list-card safety-list-card">
+          <h2>Detailed Safety Tips</h2>
+          <ol class="data-list numbered">
+            <% tips.forEach((tip) => { %>
+              <li><span><%= tip %></span></li>
+            <% }) %>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+  </div>
+</body>
+</html>
